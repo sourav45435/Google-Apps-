@@ -1,0 +1,10 @@
+TaskManager/
+├── Main.java
+├── model/
+│ └── Task.java
+├── service/
+│ └── TaskService.java
+├── repository/
+│ └── TaskRepository.java
+└── util/
+└── FileStorage.java

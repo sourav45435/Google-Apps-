@@ -1,0 +1,2 @@
+javac Main.java model/*.java repository/*.java service/*.java util/*.java
+java Main

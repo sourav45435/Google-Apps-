@@ -1,0 +1,28 @@
+package util;
+
+import model.Task;
+
+import java.io.*;
+import java.util.HashMap;
+import java.util.Map;
+
+public class FileStorage {
+private static final String FILE = "tasks.db";
+
+public static void save(Map<Integer, Task> data) {
+try (ObjectOutputStream oos =
+new ObjectOutputStream(new FileOutputStream(FILE))) {
+oos.writeObject(data);
+} catch (IOException ignored) {}
+}
+
+@SuppressWarnings("unchecked")
+public static Map<Integer, Task> load() {
+try (ObjectInputStream ois =
+new ObjectInputStream(new FileInputStream(FILE))) {
+return (Map<Integer, Task>) ois.readObject();
+} catch (Exception e) {
+return new HashMap<>();
+}
+}
+}
